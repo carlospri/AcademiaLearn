@@ -1,0 +1,61 @@
+﻿@model AcademiaLearn.Models.Inscripcion
+
+@{
+    ViewBag.Title = "Editar Inscripción";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="bi bi-pencil-square"></i> Editar Inscripción</h2>
+        @Html.ActionLink("🔙 Volver al listado", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                @Html.HiddenFor(model => model.InscripcionId)
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.Codigo, htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.EditorFor(model => model.Codigo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Codigo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.Curso.FullName, "Curso", htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.DropDownList("CursoId", null, htmlAttributes: new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.Curso.FullName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.EstudianteId, "Estudiante", htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.DropDownList("EstudianteId", null, htmlAttributes: new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.EstudianteId, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.FechaInscripcion, htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(model => model.FechaInscripcion, new
+                    {
+                        @class = "form-control",
+                        @type = "date",
+                        @value = Model.FechaInscripcion.ToString("yyyy-MM-dd")
+                    })
+                    @Html.ValidationMessageFor(model => model.FechaInscripcion, "", new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save2"></i> Guardar Cambios
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

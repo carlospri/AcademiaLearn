@@ -1,0 +1,58 @@
+﻿@model IEnumerable<AcademiaLearn.Models.Perfil>
+
+@{
+    ViewBag.Title = "Perfiles de Profesores";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4"><i class="bi bi-person-lines-fill"></i> Perfiles de Profesores</h2>
+
+    <p>
+        @Html.ActionLink("Crear Nuevo Perfil", "Create", null, new { @class = "btn btn-success mb-3" })
+    </p>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped shadow-sm">
+                <thead class="table-dark">
+                    <tr>                        
+                        <th>@Html.DisplayNameFor(model => model.especialidad)</th>                        
+                        <th>@Html.DisplayNameFor(model => model.tituloAcademico)</th>                        
+                        <th>@Html.DisplayNameFor(model => model.Profesor.FullName)</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>                            
+                            <td>@Html.DisplayFor(modelItem => item.especialidad)</td>                            
+                            <td>@Html.DisplayFor(modelItem => item.tituloAcademico)</td>                            
+                            <td>@Html.DisplayFor(modelItem => item.Profesor.FullName)</td>
+                            <td>
+                                @Html.ActionLink("Editar", "Edit", new { id = item.perfilId }, new { @class = "btn btn-sm btn-primary me-1" })
+                                @Html.ActionLink("Detalles", "Details", new { id = item.perfilId }, new { @class = "btn btn-sm btn-info me-1" })
+                                @Html.ActionLink("Eliminar", "Delete", new { id = item.perfilId },
+                                    new { @class = "btn btn-sm btn-danger", onclick = "return confirm('¿Está seguro de eliminar este perfil?');" })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">No hay perfiles registrados.</div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        @if (TempData["Error"] != null)
+        {
+            <text>alert('@TempData["Error"]');</text>
+        }
+    </script>
+}

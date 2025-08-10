@@ -1,0 +1,74 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+
+<!-- Carrusel Bootstrap con imágenes locales -->
+<div id="academiaCarousel" class="carousel slide mx-auto mt-4 mb-5" style="max-width: 900px;" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-inner rounded shadow">
+        <div class="carousel-item active">
+            <img src="@Url.Content("~/Content/img/aula1.jpg")" class="d-block w-100" style="max-height: 400px; object-fit: cover;" alt="Programación">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                <h5>Bienvenido a Academia Learn</h5>
+                <p>Tu camino hacia una carrera en programación comienza aquí.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="@Url.Content("~/Content/img/curso1.jpg")" class="d-block w-100" style="max-height: 400px; object-fit: cover;" alt="Estudiantes programando">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                <h5>Cursos prácticos y actualizados</h5>
+                <p>Aprende con proyectos reales y tecnologías modernas.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="@Url.Content("~/Content/img/profesor1.jpg")" class="d-block w-100" style="max-height: 400px; object-fit: cover;" alt="Profesor enseñando">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                <h5>Profesores con experiencia</h5>
+                <p>Guiamos tu proceso de aprendizaje paso a paso.</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#academiaCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#academiaCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+    </button>
+</div>
+
+<!-- Sección de tarjetas -->
+<div class="container mt-5 mb-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100">
+                <img src="@Url.Content("~/Content/img/curso1.jpg")" class="card-img-top" alt="Cursos" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">💻 Cursos de Programación</h5>
+                    <p class="card-text">Domina lenguajes como C#, Java y Python desde cero.</p>
+                    <a href="@Url.Action("Index", "Cursos")" class="btn btn-outline-primary">Ver cursos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100">
+                <img src="@Url.Content("~/Content/img/profesor1.jpg")" class="card-img-top" alt="Profesores" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">👨‍🏫 Profesores Expertos</h5>
+                    <p class="card-text">Aprende de instructores con experiencia real en la industria.</p>
+                    <a href="@Url.Action("Index", "Profesores")" class="btn btn-outline-primary">Conócenos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100">
+                <img src="@Url.Content("~/Content/img/inscripcion1.jpg")" class="card-img-top" alt="Inscripción" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">📚 Inscripciones Abiertas</h5>
+                    <p class="card-text">Crea tu perfil y empieza a formarte como desarrollador.</p>
+                    <a href="@Url.Action("Create", "Estudiantes")" class="btn btn-primary">Inscribirme</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

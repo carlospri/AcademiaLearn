@@ -1,0 +1,80 @@
+﻿@model AcademiaLearn.Models.Profesor
+
+@{
+    ViewBag.Title = "Editar Profesor";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4"><i class="bi bi-pencil-square"></i> Editar Profesor</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.ProfesorId)
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Tipo de Documento</label>
+                @Html.DropDownListFor(model => model.TipoDocumento, (IEnumerable<SelectListItem>)ViewBag.TiposDocumento, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.TipoDocumento, "", new { @class = "text-danger" })
+                @if (ViewBag.Doc != null)
+                {
+                    <span class="text-danger">@ViewBag.Doc</span>
+                }
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Número de Documento</label>
+                @Html.EditorFor(model => model.Documento, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Documento, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Nombre</label>
+                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Apellido</label>
+                @Html.EditorFor(model => model.Apellido, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Apellido, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Correo Electrónico</label>
+                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Teléfono</label>
+                @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Fecha de Contratación</label>
+                @Html.EditorFor(model => model.FechaContratacion, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                @Html.ValidationMessageFor(model => model.FechaContratacion, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Curso Asignado</label>
+                @Html.DropDownList("CursoId", null, htmlAttributes: new { @class = "form-select" })
+                @Html.ValidationMessageFor(model => model.CursoId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary me-2">
+                <i class="bi bi-save"></i> Guardar Cambios
+            </button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

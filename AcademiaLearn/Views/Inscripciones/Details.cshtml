@@ -1,0 +1,53 @@
+﻿@model AcademiaLearn.Models.Inscripcion
+
+@{
+    ViewBag.Title = "Detalles de la Inscripción";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-info-circle"></i> Detalles de la Inscripción</h4>
+            <div>
+                @Html.ActionLink("✏️ Editar", "Edit", new { id = Model.InscripcionId }, new { @class = "btn btn-light btn-sm me-2" })
+                @Html.ActionLink("🔙 Volver", "Index", null, new { @class = "btn btn-outline-light btn-sm" })
+            </div>
+        </div>
+
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4 text-secondary fw-bold">
+                    Curso
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Curso.Codigo)
+                </dd>
+
+                <dt class="col-sm-4 text-secondary fw-bold">
+                    Tipo de documento del estudiante
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Estudiante.tipoDocumento)
+                </dd>
+
+                <dt class="col-sm-4 text-secondary fw-bold">
+                    Código de inscripción
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Codigo)
+                </dd>
+
+                <dt class="col-sm-4 text-secondary fw-bold">
+                    Fecha de inscripción
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.FechaInscripcion)
+                </dd>
+            </dl>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

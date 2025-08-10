@@ -1,0 +1,59 @@
+﻿@model IEnumerable<AcademiaLearn.Models.Curso>
+
+@{
+    ViewBag.Title = "Cursos";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4"><i class="bi bi-journal-code"></i> Listado de Cursos</h2>
+
+    <div class="mb-3">
+        @Html.ActionLink("➕ Crear nuevo curso", "Create", null, new { @class = "btn btn-success" })
+    </div>
+
+    <table class="table table-bordered table-hover table-striped shadow-sm">
+        <thead class="table-dark">
+            <tr>                
+                <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                <th>@Html.DisplayNameFor(model => model.FechaInicio)</th>
+                <th>@Html.DisplayNameFor(model => model.FechaFin)</th>
+                <th>@Html.DisplayNameFor(model => model.Horas)</th>
+                <th>@Html.DisplayNameFor(model => model.Salon)</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>                    
+                    <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                    <td>@item.FechaInicio.ToString("yyyy-MM-dd")</td>
+                    <td>@item.FechaFin.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Horas</td>
+                    <td>@item.Salon</td>
+                    <td class="text-center">
+                        @Html.ActionLink("✏️ Editar", "Edit", new { id = item.CursoId }, new { @class = "btn btn-sm btn-outline-warning me-1", title = "Editar" })
+                        @Html.ActionLink("🔍 Detalles", "Details", new { id = item.CursoId }, new { @class = "btn btn-sm btn-outline-info me-1", title = "Detalles" })
+                        @Html.ActionLink("🗑️ Eliminar", "Delete", new { id = item.CursoId }, new
+                        {
+                            @class = "btn btn-sm btn-outline-danger",
+                            onclick = "return confirm('¿Está seguro de eliminar este curso?');",
+                            title = "Eliminar"
+                        })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        @if (TempData["Error"] != null)
+        {
+            <text>
+                alert('@TempData["Error"]');
+            </text>
+        }
+    </script>
+}

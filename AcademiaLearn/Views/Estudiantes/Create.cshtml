@@ -1,0 +1,87 @@
+﻿@model AcademiaLearn.Models.Estudiante
+
+@{
+    ViewBag.Title = "Nuevo Estudiante";
+}
+
+<div class="container mt-4">
+    <div class="bg-light p-4 rounded shadow-sm">
+        <h2 class="text-success mb-4">
+            <i class="bi bi-person-plus-fill"></i> Nuevo Estudiante
+        </h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Tipo de Documento</label>
+                    @Html.DropDownList("TipoDocumento", (List<SelectListItem>)ViewBag.TiposDocumento, new { @class = "form-select" })
+                    @if (ViewBag.Tip != null)
+                    {
+                        <div class="text-danger">@ViewBag.Tip</div>
+                    }
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Número de Documento</label>
+                    @Html.EditorFor(model => model.documento, new { htmlAttributes = new { @class = "form-control", placeholder = "Ej: 1234567890", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.documento, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Nombre</label>
+                    @Html.EditorFor(model => model.nombre, new { htmlAttributes = new { @class = "form-control", placeholder = "Ej: Laura", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.nombre, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Apellido</label>
+                    @Html.EditorFor(model => model.apellido, new { htmlAttributes = new { @class = "form-control", placeholder = "Ej: González", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.apellido, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Celular</label>
+                    @Html.EditorFor(model => model.celular, new { htmlAttributes = new { @class = "form-control", placeholder = "Ej: 3101234567", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.celular, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Correo Electrónico</label>
+                    @Html.EditorFor(model => model.correo, new { htmlAttributes = new { @class = "form-control", placeholder = "Ej: correo@ejemplo.com", autocomplete = "off" } })
+                    @Html.ValidationMessageFor(model => model.correo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Fecha de Nacimiento</label>
+                    @Html.EditorFor(model => model.fechaNacimiento, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                    @Html.ValidationMessageFor(model => model.fechaNacimiento, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Tipo de Sangre</label>
+                    @Html.DropDownList("TipoSangre", (List<SelectListItem>)ViewBag.TiposSangre, new { @class = "form-select" })
+                    @if (ViewBag.Tip != null)
+                    {
+                        <div class="text-danger">@ViewBag.Tip</div>
+                    }
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success me-2">
+                    <i class="bi bi-check-circle"></i> Guardar Estudiante
+                </button>
+                <a href="@Url.Action("Index", "Estudiantes")" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Cancelar
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
